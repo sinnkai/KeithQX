@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeithAcu — Logo Design Exploration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #FDFAF5;
+            color: #2C231A;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        .logo-card {
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .logo-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .logo-canvas {
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .logo-aura {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(166, 124, 82, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: scale(0.5);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+        .logo-card:hover .logo-aura {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        .divider-line {
+            width: 0;
+            height: 1px;
+            background: #A67C52;
+            opacity: 0.25;
+            transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .logo-card:hover .divider-line {
+            width: 100%;
+        }
+
+        .tracking-ultra-wide { letter-spacing: 0.2em; }
+        .text-balance { text-wrap: balance; }
+
+        .logo-color { color: #A67C52; }
+        .logo-card:hover .logo-color {
+            color: #8B6241;
+            transition: color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        /* ── Logo Components ── */
+
+        const HarmonyLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="28" stroke="currentColor" strokeWidth="2.5"/>
+                <path d="M 50 22 C 68 36, 32 64, 50 78" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                <circle cx="58" cy="36" r="3.2" fill="currentColor" stroke="none"/>
+                <circle cx="42" cy="64" r="3.2" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const QiFlowLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 16 62 C 30 30, 70 30, 84 62" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                <path d="M 22 64 C 34 40, 66 40, 78 64" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" opacity="0.5"/>
+                <path d="M 28 66 C 40 50, 60 50, 72 66" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.2"/>
+                <circle cx="50" cy="34" r="3.5" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const MeridianLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 24 72 C 32 56, 44 42, 50 38 C 56 34, 68 28, 76 26" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="24" cy="72" r="3" fill="currentColor" stroke="none"/>
+                <circle cx="35" cy="56" r="3.5" fill="currentColor" stroke="none" opacity="0.6"/>
+                <circle cx="50" cy="38" r="4.5" fill="currentColor" stroke="none"/>
+                <circle cx="64" cy="31" r="3.5" fill="currentColor" stroke="none" opacity="0.6"/>
+                <circle cx="76" cy="26" r="3" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const NeedleLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="54" r="22" stroke="currentColor" strokeWidth="2.5"/>
+                <line x1="50" y1="20" x2="50" y2="82" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                <circle cx="50" cy="20" r="3.5" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const UnityLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="50" r="22" stroke="currentColor" strokeWidth="2.5"/>
+                <circle cx="60" cy="50" r="22" stroke="currentColor" strokeWidth="2.5"/>
+                <circle cx="50" cy="50" r="3.5" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const LotusLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" strokeWidth="2.5">
+                    <ellipse cx="50" cy="36" rx="6" ry="14"/>
+                    <ellipse cx="50" cy="36" rx="6" ry="14" transform="rotate(72, 50, 50)"/>
+                    <ellipse cx="50" cy="36" rx="6" ry="14" transform="rotate(144, 50, 50)"/>
+                    <ellipse cx="50" cy="36" rx="6" ry="14" transform="rotate(216, 50, 50)"/>
+                    <ellipse cx="50" cy="36" rx="6" ry="14" transform="rotate(288, 50, 50)"/>
+                </g>
+                <circle cx="50" cy="50" r="4" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        const LeafLogo = () => (
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 50 20 C 28 42, 28 66, 50 80 C 72 66, 72 42, 50 20 Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
+                <line x1="50" y1="30" x2="50" y2="70" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                <circle cx="50" cy="20" r="3" fill="currentColor" stroke="none"/>
+            </svg>
+        );
+
+        /* ── Logo Data ── */
+
+        const logos = [
+            {
+                Component: HarmonyLogo,
+                title: "Harmony",
+                subtitle: "和 \u00B7 Balance",
+                pattern: "Pure Geometric",
+                philosophy: "A modern abstraction of the yin-yang principle. The S-curve divides the circle into two complementary flowing spaces, representing the dynamic balance at the heart of Traditional Chinese Medicine. Two dots mark the seed of each opposing force\u2014reminding us that healing begins where opposites meet."
+            },
+            {
+                Component: QiFlowLogo,
+                title: "Qi Flow",
+                subtitle: "气 \u00B7 Energy",
+                pattern: "Line System",
+                philosophy: "Three flowing curves of decreasing intensity represent the movement of Qi\u2014vital energy\u2014through the body\u2019s meridian pathways. The bold primary curve anchors the composition with confidence, while the softer echoes suggest the gentle, pervasive nature of healing energy. The focal dot marks the point of peak vitality."
+            },
+            {
+                Component: MeridianLogo,
+                title: "Meridian",
+                subtitle: "经 \u00B7 Pathway",
+                pattern: "Dot Matrix",
+                philosophy: "Five acupuncture points along a flowing meridian curve, directly evoking the body\u2019s energy map. The central point is enlarged\u2014the primary treatment focus\u2014while surrounding points graduate in opacity, suggesting the interconnected nature of the body\u2019s healing network. Precise yet organic."
+            },
+            {
+                Component: NeedleLogo,
+                title: "Needle",
+                subtitle: "针 \u00B7 Precision",
+                pattern: "Mixed: Line + Geometry",
+                philosophy: "The most direct expression of acupuncture\u2019s core tool. A bold vertical line\u2014the needle\u2014passes through a circle representing wholeness and the body. The point at the crown suggests both the precision of treatment and the upward aspiration toward health. Confident, authoritative, unmistakably medical."
+            },
+            {
+                Component: UnityLogo,
+                title: "Unity",
+                subtitle: "合 \u00B7 Convergence",
+                pattern: "Boolean Geometry",
+                philosophy: "Two overlapping circles form a vesica piscis\u2014an ancient symbol of creation and intersection. Here it represents the convergence of mind and body, the core philosophy of holistic medicine. The center dot marks the point of unity where true healing occurs. Clean, symmetrical, and deeply meaningful."
+            },
+            {
+                Component: LotusLogo,
+                title: "Lotus",
+                subtitle: "莲 \u00B7 Bloom",
+                pattern: "Rotational Geometry",
+                philosophy: "Five elliptical petals rotate around a central point, forming an abstract lotus\u2014the universal Eastern symbol of purity, renewal, and enlightenment. In TCM, the lotus represents the flowering of health from within. The mathematical precision of the rotation adds a contemporary, confident edge to this timeless symbol."
+            },
+            {
+                Component: LeafLogo,
+                title: "Leaf",
+                subtitle: "叶 \u00B7 Nature",
+                pattern: "Organic Geometry",
+                philosophy: "A leaf form with a central vein\u2014evoking both the natural origins of herbal medicine and the meridian lines of the body. The pointed tip suggests direction and purpose, while the symmetrical outline conveys balance. The dot at the apex is both a seed of growth and an acupuncture point. Natural, grounded, trustworthy."
+            }
+        ];
+
+        /* ── Main Showcase ── */
+
+        const LogoShowcase = () => {
+            return (
+                <div className="min-h-screen flex flex-col items-center py-20 px-6">
+
+                    {/* Header */}
+                    <div className="text-center mb-24 max-w-3xl">
+                        <p className="font-mono text-xs opacity-30 uppercase tracking-ultra-wide mb-6">
+                            Logo Design Exploration
+                        </p>
+                        <h1 className="text-6xl md:text-7xl font-extralight tracking-wider mb-4" style={{color: '#2C231A'}}>
+                            KeithAcu
+                        </h1>
+                        <p className="text-lg font-light opacity-50 mb-8" style={{letterSpacing: '0.08em'}}>
+                            Acupuncture &middot; Traditional Chinese Medicine &middot; Holistic Healing
+                        </p>
+                        <div className="w-16 h-[1px] mx-auto" style={{background: '#A67C52', opacity: 0.4}}></div>
+                        <p className="mt-8 font-mono text-xs opacity-25 uppercase tracking-ultra-wide">
+                            Balance &middot; Flow &middot; Mind-Body Unity
+                        </p>
+                    </div>
+
+                    {/* Logo Grid */}
+                    <div className="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-20 mb-20">
+                        {logos.map((logo, index) => (
+                            <div key={index} className="flex flex-col items-center logo-card cursor-pointer">
+
+                                {/* Logo Canvas */}
+                                <div className="w-56 h-56 mb-10 flex items-center justify-center relative">
+                                    <div className="logo-aura"></div>
+                                    <div className="w-28 h-28 relative z-10 logo-canvas logo-color">
+                                        <logo.Component />
+                                    </div>
+                                </div>
+
+                                {/* Text Description */}
+                                <div className="text-center w-full px-2">
+                                    <h2 className="text-xl font-medium tracking-wider mb-1 uppercase" style={{color: '#2C231A'}}>
+                                        {logo.title}
+                                    </h2>
+                                    <h3 className="text-sm mb-1 opacity-60" style={{letterSpacing: '0.12em'}}>
+                                        {logo.subtitle}
+                                    </h3>
+                                    <p className="font-mono text-[10px] opacity-30 tracking-widest uppercase mb-5">
+                                        {logo.pattern}
+                                    </p>
+                                    <p className="text-sm leading-relaxed opacity-55 text-left font-light text-balance" style={{color: '#5C4A3A'}}>
+                                        {logo.philosophy}
+                                    </p>
+                                </div>
+
+                                {/* Bottom Divider */}
+                                <div className="divider-line mt-8 mx-auto"></div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Centered 7th logo */}
+                    <div className="max-w-xs w-full flex flex-col items-center logo-card cursor-pointer mb-20 lg:hidden">
+                        {/* This space intentionally left for grid flow */}
+                    </div>
+
+                    {/* Color Palette Section */}
+                    <div className="max-w-4xl w-full mt-16 mb-24">
+                        <div className="text-center mb-12">
+                            <h2 className="text-2xl font-extralight tracking-wider mb-2 uppercase" style={{color: '#2C231A'}}>
+                                Color Palette
+                            </h2>
+                            <p className="font-mono text-xs opacity-30 tracking-ultra-wide uppercase">
+                                Warm &middot; Professional &middot; Approachable
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-6">
+                            {[
+                                { color: '#A67C52', name: 'Bronze', desc: 'Primary' },
+                                { color: '#8B6241', name: 'Umber', desc: 'Dark Accent' },
+                                { color: '#C4956A', name: 'Amber', desc: 'Light Accent' },
+                                { color: '#2C231A', name: 'Espresso', desc: 'Text' },
+                                { color: '#FDFAF5', name: 'Parchment', desc: 'Background', border: true }
+                            ].map((c, i) => (
+                                <div key={i} className="flex flex-col items-center">
+                                    <div
+                                        className="w-16 h-16 rounded-full mb-3"
+                                        style={{
+                                            background: c.color,
+                                            border: c.border ? '1px solid #D4C8B8' : 'none',
+                                            boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+                                        }}
+                                    />
+                                    <p className="text-xs font-medium tracking-wide">{c.name}</p>
+                                    <p className="font-mono text-[10px] opacity-40">{c.color}</p>
+                                    <p className="font-mono text-[9px] opacity-25 mt-0.5">{c.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Dark Preview */}
+                    <div className="max-w-6xl w-full rounded-2xl p-16 mb-24" style={{background: '#1A1512'}}>
+                        <p className="font-mono text-[10px] opacity-30 uppercase tracking-ultra-wide mb-12 text-center" style={{color: '#A67C52'}}>
+                            Dark Background Preview
+                        </p>
+                        <div className="flex flex-wrap justify-center gap-16">
+                            {logos.slice(0, 4).map((logo, index) => (
+                                <div key={index} className="flex flex-col items-center">
+                                    <div className="w-20 h-20 mb-4" style={{color: '#C4956A'}}>
+                                        <logo.Component />
+                                    </div>
+                                    <p className="text-xs font-light tracking-wider" style={{color: '#C4956A', opacity: 0.6}}>
+                                        {logo.title}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-16 mt-12">
+                            {logos.slice(4).map((logo, index) => (
+                                <div key={index} className="flex flex-col items-center">
+                                    <div className="w-20 h-20 mb-4" style={{color: '#C4956A'}}>
+                                        <logo.Component />
+                                    </div>
+                                    <p className="text-xs font-light tracking-wider" style={{color: '#C4956A', opacity: 0.6}}>
+                                        {logo.title}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Size Preview */}
+                    <div className="max-w-4xl w-full mb-24">
+                        <p className="font-mono text-[10px] opacity-30 uppercase tracking-ultra-wide mb-10 text-center">
+                            Scalability Test &mdash; Harmony Variant
+                        </p>
+                        <div className="flex items-end justify-center gap-12">
+                            <div className="flex flex-col items-center">
+                                <div className="w-8 h-8 logo-color mb-3"><HarmonyLogo /></div>
+                                <p className="font-mono text-[9px] opacity-30">16px</p>
+                            </div>
+                            <div className="flex flex-col items-center">
+                                <div className="w-12 h-12 logo-color mb-3"><HarmonyLogo /></div>
+                                <p className="font-mono text-[9px] opacity-30">32px</p>
+                            </div>
+                            <div className="flex flex-col items-center">
+                                <div className="w-16 h-16 logo-color mb-3"><HarmonyLogo /></div>
+                                <p className="font-mono text-[9px] opacity-30">64px</p>
+                            </div>
+                            <div className="flex flex-col items-center">
+                                <div className="w-28 h-28 logo-color mb-3"><HarmonyLogo /></div>
+                                <p className="font-mono text-[9px] opacity-30">128px</p>
+                            </div>
+                            <div className="flex flex-col items-center">
+                                <div className="w-48 h-48 logo-color mb-3"><HarmonyLogo /></div>
+                                <p className="font-mono text-[9px] opacity-30">256px</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="mt-16 max-w-2xl text-center">
+                        <div className="w-8 h-[1px] mx-auto mb-8" style={{background: '#A67C52', opacity: 0.3}}></div>
+                        <p className="font-mono text-[10px] opacity-25 uppercase tracking-ultra-wide leading-loose">
+                            KeithAcu Logo Design Exploration<br/>
+                            Generated with Logo Generator &middot; 2026
+                        </p>
+                    </div>
+
+                </div>
+            );
+        };
+
+        ReactDOM.render(<LogoShowcase />, document.getElementById('root'));
+    </script>
+
+</body>
+</html>
